@@ -1,0 +1,129 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>SuperMall - Compare</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Compare Products</h1>
+    <nav>
+      <a href="./index.html">Back</a>
+      <a href="./login.html" id="loginLink">Login</a>
+      <button id="logoutBtn" style="display:none;">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Select products</h2>
+      <div class="row">
+        <select id="p1Select"></select>
+        <select id="p2Select"></select>
+        <button id="cmpBtn">Compare</button>
+      </div>
+      <p class="small" id="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Result</h2>
+      <div id="cmpOut" class="compare"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { setupNavAuth } from "./js/nav-auth.js";
+    import { listProducts, getProduct } from "./js/db.js";
+    import { logAction } from "./js/logger.js";
+
+    setupNavAuth();
+
+    const p1 = document.getElementById("p1Select");
+    const p2 = document.getElementById("p2Select");
+    const out = document.getElementById("cmpOut");
+    const status = document.getElementById("status");
+
+    function fillProducts(selectEl, products, labelPrefix) {
+      selectEl.innerHTML = "";
+
+      const ph = document.createElement("option");
+      ph.value = "";
+      ph.textContent = `Select ${labelPrefix}`;
+      ph.disabled = true;
+      ph.selected = true;
+      selectEl.appendChild(ph);
+
+      for (const prod of products) {
+        const opt = document.createElement("option");
+        opt.value = prod.id;
+        opt.textContent = `${prod.name} | ₹${prod.price} | (${prod.id})`;
+        selectEl.appendChild(opt);
+      }
+    }
+
+    async function boot() {
+      status.textContent = "Loading products...";
+      const products = await listProducts({});   // loads /products list [web:221]
+      // Keep it stable + easy to search in dropdown
+      products.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+
+      fillProducts(p1, products, "Product 1");
+      fillProducts(p2, products, "Product 2");
+
+      status.textContent = `Loaded ${products.length} products.`;
+      await logAction("VIEW_COMPARE_PAGE", { productCount: products.length });
+    }
+
+    document.getElementById("cmpBtn").addEventListener("click", async () => {
+      const id1 = p1.value;
+      const id2 = p2.value;
+
+      if (!id1 || !id2) {
+        status.textContent = "Pick two products to compare.";
+        return;
+      }
+      if (id1 === id2) {
+        status.textContent = "Pick two different products.";
+        return;
+      }
+
+      status.textContent = "Comparing...";
+      out.innerHTML = "";
+
+      const a = await getProduct(id1);
+      const b = await getProduct(id2);
+
+      await logAction("COMPARE_PRODUCTS", { id1, id2 });
+
+      if (!a || !b) {
+        status.textContent = "One of the selected products no longer exists.";
+        return;
+      }
+
+      status.textContent = "Done.";
+      out.innerHTML = `
+        <div class="cmp-grid">
+          <div class="card">
+            <div class="title">${a.name}</div>
+            <div class="small">ProductId: ${a.id}</div>
+            <div>Price: ₹${a.price}</div>
+            <div class="small">Features: ${(a.features || []).join(", ") || "-"}</div>
+          </div>
+          <div class="card">
+            <div class="title">${b.name}</div>
+            <div class="small">ProductId: ${b.id}</div>
+            <div>Price: ₹${b.price}</div>
+            <div class="small">Features: ${(b.features || []).join(", ") || "-"}</div>
+          </div>
+        </div>
+      `;
+    });
+
+    boot().catch(err => {
+      console.error(err);
+      status.textContent = err.message;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>SuperMall - Login</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>SuperMall</h1>
+
+    <section class="card">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <input id="loginEmail" type="email" placeholder="Email" required>
+        <input id="loginPassword" type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+      <p id="loginMsg" class="msg"></p>
+    </section>
+
+    <section class="card">
+      <h2>Sign up</h2>
+      <form id="signupForm">
+        <input id="signupName" type="text" placeholder="Name">
+        <input id="signupEmail" type="email" placeholder="Email" required>
+        <input id="signupPassword" type="password" placeholder="Password" required>
+        <button type="submit">Create account</button>
+      </form>
+      <p id="signupMsg" class="msg"></p>
+    </section>
+  </main>
+
+  <script type="module">
+    import { login, signup, getCurrentUserRole } from "./js/auth.js";
+
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      const msg = document.getElementById("loginMsg");
+      msg.textContent = "Signing in...";
+      try {
+        await login(email, password);
+        const role = await getCurrentUserRole();
+        window.location.href = (role === "admin") ? "./admin.html" : "./index.html";
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    });
+
+    signupForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const password = document.getElementById("signupPassword").value;
+
+      const msg = document.getElementById("signupMsg");
+      msg.textContent = "Creating account...";
+      try {
+        await signup(email, password, name);
+        window.location.href = "./index.html";
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>

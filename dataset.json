@@ -1,0 +1,94 @@
+{
+  "categories": {
+    "cat001": { "name": "Electronics", "createdAt": 1734219000000 },
+    "cat002": { "name": "Fashion", "createdAt": 1734219000000 },
+    "cat003": { "name": "Grocery", "createdAt": 1734219000000 },
+    "cat004": { "name": "Home", "createdAt": 1734219000000 },
+    "cat005": { "name": "Beauty", "createdAt": 1734219000000 }
+  },
+  "floors": {
+    "fl001": { "name": "Ground", "number": 0, "createdAt": 1734219000000 },
+    "fl002": { "name": "First", "number": 1, "createdAt": 1734219000000 },
+    "fl003": { "name": "Second", "number": 2, "createdAt": 1734219000000 },
+    "fl004": { "name": "Third", "number": 3, "createdAt": 1734219000000 },
+    "fl005": { "name": "Fourth", "number": 4, "createdAt": 1734219000000 }
+  },
+  "shops": {
+    "sh001": { "name": "Mobile World", "categoryId": "cat001", "floorId": "fl001", "locationText": "Near Entrance", "contact": "+91-900010001", "createdAt": 1734219000000 },
+    "sh002": { "name": "Laptop Hub", "categoryId": "cat001", "floorId": "fl002", "locationText": "Next to Elevator", "contact": "+91-900010002", "createdAt": 1734219000000 },
+    "sh003": { "name": "Sound Studio", "categoryId": "cat001", "floorId": "fl003", "locationText": "Beside Escalator", "contact": "+91-900010003", "createdAt": 1734219000000 },
+    "sh004": { "name": "Gadget Garage", "categoryId": "cat001", "floorId": "fl004", "locationText": "Opposite Food Court", "contact": "+91-900010004", "createdAt": 1734219000000 },
+
+    "sh005": { "name": "Style Street", "categoryId": "cat002", "floorId": "fl001", "locationText": "Near Parking Lift", "contact": "+91-900010005", "createdAt": 1734219000000 },
+    "sh006": { "name": "Urban Wear", "categoryId": "cat002", "floorId": "fl002", "locationText": "Near Entrance", "contact": "+91-900010006", "createdAt": 1734219000000 },
+    "sh007": { "name": "Kids Corner", "categoryId": "cat002", "floorId": "fl003", "locationText": "Next to Elevator", "contact": "+91-900010007", "createdAt": 1734219000000 },
+    "sh008": { "name": "Shoe Stop", "categoryId": "cat002", "floorId": "fl004", "locationText": "Beside Escalator", "contact": "+91-900010008", "createdAt": 1734219000000 },
+
+    "sh009": { "name": "Daily Mart", "categoryId": "cat003", "floorId": "fl001", "locationText": "Opposite Food Court", "contact": "+91-900010009", "createdAt": 1734219000000 },
+    "sh010": { "name": "Fresh Basket", "categoryId": "cat003", "floorId": "fl002", "locationText": "Near Parking Lift", "contact": "+91-900010010", "createdAt": 1734219000000 },
+    "sh011": { "name": "Snack Spot", "categoryId": "cat003", "floorId": "fl003", "locationText": "Near Entrance", "contact": "+91-900010011", "createdAt": 1734219000000 },
+    "sh012": { "name": "Home Needs", "categoryId": "cat003", "floorId": "fl004", "locationText": "Next to Elevator", "contact": "+91-900010012", "createdAt": 1734219000000 },
+
+    "sh013": { "name": "FurniTown", "categoryId": "cat004", "floorId": "fl002", "locationText": "Beside Escalator", "contact": "+91-900010013", "createdAt": 1734219000000 },
+    "sh014": { "name": "Kitchen King", "categoryId": "cat004", "floorId": "fl003", "locationText": "Opposite Food Court", "contact": "+91-900010014", "createdAt": 1734219000000 },
+    "sh015": { "name": "Decor Den", "categoryId": "cat004", "floorId": "fl004", "locationText": "Near Parking Lift", "contact": "+91-900010015", "createdAt": 1734219000000 },
+    "sh016": { "name": "Bright Lights", "categoryId": "cat004", "floorId": "fl005", "locationText": "Near Entrance", "contact": "+91-900010016", "createdAt": 1734219000000 },
+
+    "sh017": { "name": "Glow Up", "categoryId": "cat005", "floorId": "fl001", "locationText": "Next to Elevator", "contact": "+91-900010017", "createdAt": 1734219000000 },
+    "sh018": { "name": "Makeup Mania", "categoryId": "cat005", "floorId": "fl002", "locationText": "Beside Escalator", "contact": "+91-900010018", "createdAt": 1734219000000 },
+    "sh019": { "name": "Scent City", "categoryId": "cat005", "floorId": "fl003", "locationText": "Opposite Food Court", "contact": "+91-900010019", "createdAt": 1734219000000 },
+    "sh020": { "name": "Hair Haven", "categoryId": "cat005", "floorId": "fl004", "locationText": "Near Parking Lift", "contact": "+91-900010020", "createdAt": 1734219000000 }
+  },
+  "products": {
+    "pr001": { "name": "Electronics Item 1", "price": 12999, "features": ["1 Year Warranty","Fast Charging","USB-C"], "shopId": "sh001", "categoryId": "cat001", "createdAt": 1734219000000 },
+    "pr002": { "name": "Electronics Item 2", "price": 45999, "features": ["Bluetooth 5.0","Noise Cancelling","USB-C"], "shopId": "sh002", "categoryId": "cat001", "createdAt": 1734219000000 },
+    "pr003": { "name": "Electronics Item 3", "price": 2999, "features": ["Fast Charging","Bluetooth 5.0","1 Year Warranty"], "shopId": "sh003", "categoryId": "cat001", "createdAt": 1734219000000 },
+    "pr004": { "name": "Electronics Item 4", "price": 89999, "features": ["Noise Cancelling","1 Year Warranty","USB-C"], "shopId": "sh004", "categoryId": "cat001", "createdAt": 1734219000000 },
+
+    "pr005": { "name": "Fashion Item 5", "price": 899, "features": ["Cotton","Slim Fit","Machine Wash"], "shopId": "sh005", "categoryId": "cat002", "createdAt": 1734219000000 },
+    "pr006": { "name": "Fashion Item 6", "price": 1499, "features": ["Breathable","Machine Wash","Cotton"], "shopId": "sh006", "categoryId": "cat002", "createdAt": 1734219000000 },
+    "pr007": { "name": "Fashion Item 7", "price": 2299, "features": ["Water Resistant","Slim Fit","Machine Wash"], "shopId": "sh007", "categoryId": "cat002", "createdAt": 1734219000000 },
+    "pr008": { "name": "Fashion Item 8", "price": 999, "features": ["Breathable","Cotton","Slim Fit"], "shopId": "sh008", "categoryId": "cat002", "createdAt": 1734219000000 },
+
+    "pr009": { "name": "Grocery Item 9", "price": 199, "features": ["Fresh","Organic","No Preservatives"], "shopId": "sh009", "categoryId": "cat003", "createdAt": 1734219000000 },
+    "pr010": { "name": "Grocery Item 10", "price": 79, "features": ["Gluten Free","Fresh","Best Before 6 months"], "shopId": "sh010", "categoryId": "cat003", "createdAt": 1734219000000 },
+    "pr011": { "name": "Grocery Item 11", "price": 349, "features": ["No Preservatives","Organic","Fresh"], "shopId": "sh011", "categoryId": "cat003", "createdAt": 1734219000000 },
+    "pr012": { "name": "Grocery Item 12", "price": 129, "features": ["Best Before 6 months","Fresh","Gluten Free"], "shopId": "sh012", "categoryId": "cat003", "createdAt": 1734219000000 },
+
+    "pr013": { "name": "Home Item 13", "price": 4999, "features": ["Solid Wood","Easy Assemble","Premium Finish"], "shopId": "sh013", "categoryId": "cat004", "createdAt": 1734219000000 },
+    "pr014": { "name": "Home Item 14", "price": 1299, "features": ["Energy Efficient","Premium Finish","2 Year Warranty"], "shopId": "sh014", "categoryId": "cat004", "createdAt": 1734219000000 },
+    "pr015": { "name": "Home Item 15", "price": 29999, "features": ["Solid Wood","Premium Finish","2 Year Warranty"], "shopId": "sh015", "categoryId": "cat004", "createdAt": 1734219000000 },
+    "pr016": { "name": "Home Item 16", "price": 899, "features": ["Energy Efficient","Easy Assemble","Premium Finish"], "shopId": "sh016", "categoryId": "cat004", "createdAt": 1734219000000 },
+
+    "pr017": { "name": "Beauty Item 17", "price": 699, "features": ["Dermatologically Tested","Paraben Free","SPF 30"], "shopId": "sh017", "categoryId": "cat005", "createdAt": 1734219000000 },
+    "pr018": { "name": "Beauty Item 18", "price": 1499, "features": ["Long Lasting","Cruelty Free","Paraben Free"], "shopId": "sh018", "categoryId": "cat005", "createdAt": 1734219000000 },
+    "pr019": { "name": "Beauty Item 19", "price": 999, "features": ["Cruelty Free","Dermatologically Tested","Long Lasting"], "shopId": "sh019", "categoryId": "cat005", "createdAt": 1734219000000 },
+    "pr020": { "name": "Beauty Item 20", "price": 2499, "features": ["SPF 30","Paraben Free","Long Lasting"], "shopId": "sh020", "categoryId": "cat005", "createdAt": 1734219000000 }
+  },
+  "offers": {
+    "of001": { "title": "Mobile World Special Offer", "shopId": "sh001", "discountType": "PERCENT", "discountValue": 10, "createdAt": 1734219000000 },
+    "of002": { "title": "Laptop Hub Special Offer", "shopId": "sh002", "discountType": "FLAT", "discountValue": 200, "createdAt": 1734219000000 },
+    "of003": { "title": "Sound Studio Special Offer", "shopId": "sh003", "discountType": "PERCENT", "discountValue": 15, "createdAt": 1734219000000 },
+    "of004": { "title": "Gadget Garage Special Offer", "shopId": "sh004", "discountType": "PERCENT", "discountValue": 20, "createdAt": 1734219000000 },
+
+    "of005": { "title": "Style Street Special Offer", "shopId": "sh005", "discountType": "PERCENT", "discountValue": 10, "createdAt": 1734219000000 },
+    "of006": { "title": "Urban Wear Special Offer", "shopId": "sh006", "discountType": "FLAT", "discountValue": 100, "createdAt": 1734219000000 },
+    "of007": { "title": "Kids Corner Special Offer", "shopId": "sh007", "discountType": "PERCENT", "discountValue": 15, "createdAt": 1734219000000 },
+    "of008": { "title": "Shoe Stop Special Offer", "shopId": "sh008", "discountType": "PERCENT", "discountValue": 5, "createdAt": 1734219000000 },
+
+    "of009": { "title": "Daily Mart Special Offer", "shopId": "sh009", "discountType": "FLAT", "discountValue": 50, "createdAt": 1734219000000 },
+    "of010": { "title": "Fresh Basket Special Offer", "shopId": "sh010", "discountType": "PERCENT", "discountValue": 10, "createdAt": 1734219000000 },
+    "of011": { "title": "Snack Spot Special Offer", "shopId": "sh011", "discountType": "PERCENT", "discountValue": 20, "createdAt": 1734219000000 },
+    "of012": { "title": "Home Needs Special Offer", "shopId": "sh012", "discountType": "FLAT", "discountValue": 100, "createdAt": 1734219000000 },
+
+    "of013": { "title": "FurniTown Special Offer", "shopId": "sh013", "discountType": "PERCENT", "discountValue": 10, "createdAt": 1734219000000 },
+    "of014": { "title": "Kitchen King Special Offer", "shopId": "sh014", "discountType": "PERCENT", "discountValue": 15, "createdAt": 1734219000000 },
+    "of015": { "title": "Decor Den Special Offer", "shopId": "sh015", "discountType": "FLAT", "discountValue": 200, "createdAt": 1734219000000 },
+    "of016": { "title": "Bright Lights Special Offer", "shopId": "sh016", "discountType": "PERCENT", "discountValue": 20, "createdAt": 1734219000000 },
+
+    "of017": { "title": "Glow Up Special Offer", "shopId": "sh017", "discountType": "PERCENT", "discountValue": 10, "createdAt": 1734219000000 },
+    "of018": { "title": "Makeup Mania Special Offer", "shopId": "sh018", "discountType": "FLAT", "discountValue": 100, "createdAt": 1734219000000 },
+    "of019": { "title": "Scent City Special Offer", "shopId": "sh019", "discountType": "PERCENT", "discountValue": 15, "createdAt": 1734219000000 },
+    "of020": { "title": "Hair Haven Special Offer", "shopId": "sh020", "discountType": "PERCENT", "discountValue": 5, "createdAt": 1734219000000 }
+  }
+}
